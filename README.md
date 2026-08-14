@@ -45,14 +45,16 @@ Mỗi tiêu chí đồng thời là một hạng mục giải, nên đội mạn
 
 ## Deploy
 
-1. Push code lên GitHub → import vào https://vercel.com/new → deploy.
-2. Google Sites: **Chèn → Nhúng → tab "Nhúng mã"** (không dùng "Theo URL" — cách đó không nhúng được script tự co giãn chiều cao). Dán đoạn mã dưới đây, thay `YOUR-PROJECT` bằng domain Vercel thật sau khi deploy:
+- Repo: https://github.com/Thanhtuyentr19/ENG---ANGC---ED4C
+- Vercel (live): **https://eng-angc-ed4c.vercel.app/**
+
+Google Sites: **Chèn → Nhúng → tab "Nhúng mã"** (không dùng "Theo URL" — cách đó không nhúng được script tự co giãn chiều cao). Dán đoạn mã dưới đây:
 
 ```html
 <div style="width:100%;">
   <iframe
     id="ed4c-embed-iframe"
-    src="https://YOUR-PROJECT.vercel.app/"
+    src="https://eng-angc-ed4c.vercel.app/"
     title="ED4C — Engineering Design for Community · ANGC 2026"
     style="width:100%;height:2600px;border:0;display:block;"
     loading="lazy">
