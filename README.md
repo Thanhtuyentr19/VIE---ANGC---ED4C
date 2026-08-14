@@ -107,7 +107,6 @@ README bản trước ghi ED4C chạy lịch riêng "12–14/07/2026", trong khi
 
 | Chỗ | Vấn đề |
 |---|---|
-| **Link form đăng ký** | Masterplan để trống — hiện đang là `href="#"` ở 4 chỗ |
 | **Nhóm Zalo riêng** | Chưa có — đang dùng Zalo LYDINC chung |
 | **Chi phí** | Masterplan để trống cột này cho ED4C; trang đang dùng $18 theo bảng chi phí chung, **cần xác nhận** |
 | **Chi phí ED4C for Kids** | Chưa rõ có khác không |
