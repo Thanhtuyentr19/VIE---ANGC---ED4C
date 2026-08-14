@@ -50,28 +50,50 @@ Mỗi tiêu chí đồng thời là một hạng mục giải, nên đội mạn
 
 ### Nhúng vào Google Sites — ĐÃ XÁC NHẬN QUA THỰC TẾ (2026-08-14)
 
-Đã kiểm tra trực tiếp trang đã xuất bản (`lydinc.net/.../module-ed4c`) bằng browser thật:
-Google Sites **"Nhúng mã"** đưa nội dung qua khung sandbox riêng của Google
-(`gstatic.com/atari/embeds/...` → `*.googleusercontent.com/embeds/...`), và khung
-sandbox đó **chỉ nhận một thẻ `<iframe>` trần, không hỗ trợ `<div>` bọc ngoài hay
-`<script>` đi kèm**. Dán cả script tự co giãn chiều cao (`postMessage`) khiến Google
-Sites không parse được — kết quả là nó không gửi request nào tới Vercel cả (kiểm
-chứng bằng cách bắt toàn bộ network request trên trang thật: 0 request nào chứa
-`vercel.app`).
+Đã kiểm tra bằng browser thật trên cả hai trang đã xuất bản:
+`lydinc.net/.../module-ed4c` (bị kẹt ở `about:blank`, không tải được Vercel) và
+`lydinc.net/.../module-aigc` (chạy đúng, tải được `eng-aigc.vercel.app` bên trong).
+Cả hai dùng **cùng cấu trúc mã div + iframe + script** — vậy Google Sites "Nhúng mã"
+**hoàn toàn hỗ trợ được** cấu trúc này (kết luận trước đó trong README rằng nó chỉ
+nhận iframe trần là **sai**, đã sửa lại). Vấn đề của ED4C là lần chèn trước bị
+dở dang/lỗi trên Google Sites, không phải do định dạng mã.
 
-**Cách làm đúng:** Chèn → Nhúng → tab **"Nhúng mã"**, dán **đúng một dòng iframe**
-này thôi (không thêm div/script gì khác):
+**Cách làm:** Trên trang ED4C, **xoá khung nhúng cũ** (nếu đã chèn) rồi Chèn → Nhúng
+→ tab **"Nhúng mã"**, dán nguyên đoạn dưới đây:
 
 ```html
-<iframe src="https://eng-angc-ed4c.vercel.app/" style="border:0;" title="ED4C — Engineering Design for Community · ANGC 2026" loading="lazy"></iframe>
+<div style="width:100%;">
+  <iframe
+    id="ed4c-embed-iframe"
+    src="https://eng-angc-ed4c.vercel.app/"
+    title="ED4C — Engineering Design for Community · ANGC 2026"
+    style="width:100%;height:2600px;border:0;display:block;"
+    loading="lazy">
+  </iframe>
+</div>
+<script>
+(function () {
+  var iframe = document.getElementById('ed4c-embed-iframe');
+  window.addEventListener('message', function (e) {
+    var h = null;
+    if (e.data && typeof e.data === 'object' && e.data.type === 'resize-iframe') {
+      h = e.data.height;
+    } else if (typeof e.data === 'string' && e.data.indexOf('height:') === 0) {
+      h = parseInt(e.data.slice(7), 10);
+    } else if (typeof e.data === 'number') {
+      h = e.data;
+    }
+    if (h && !isNaN(h) && iframe) {
+      iframe.style.height = h + 'px';
+    }
+  });
+})();
+</script>
 ```
 
-Sau khi chèn, Google Sites sẽ hiện khung với 8 chấm xanh ở viền — **kéo tay cầm dưới
-cùng xuống** để tăng chiều cao khung (vì auto-resize qua script không chạy được ở
-đây). Chiều cao trang thật đo được (2026-08-14): **~10 700px ở màn hình rộng, tới
-~18 500px ở màn hình điện thoại** (trang co giãn theo bề rộng khung nhúng). Nên đặt
-khung khoảng **19 000px** để không bị cắt nội dung ở điện thoại — sẽ dư khoảng trắng
-phía dưới trên màn hình rộng, đó là đánh đổi không tránh được với cách nhúng này.
+Ô xem trước trong hộp thoại "Nhúng từ web" luôn hiện icon vỡ dù mã đúng — đó là giới
+hạn của khung preview nhỏ, không phản ánh kết quả thật. Cứ bấm **Chèn**, rồi
+**Xuất bản** để kiểm tra bằng trang thật.
 
 ## Đã hiệu chỉnh (2026-08-07)
 
