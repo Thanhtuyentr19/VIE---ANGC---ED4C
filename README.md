@@ -104,9 +104,9 @@ hạn của khung preview nhỏ, không phản ánh kết quả thật. Cứ b�
 - Dịch toàn bộ nội dung hiển thị của `index.html` sang tiếng Việt (title, meta, hero, đếm ngược,
   giới thiệu, giá trị, thể lệ, tiêu chí đánh giá, tập huấn, ED4C for Kids, giải thưởng, chi phí,
   lịch trình, module khác, liên hệ). `<html lang>` đổi từ `en` sang `vi`.
-- Thanh ngôn ngữ (`langbar`) đổi trạng thái: **VIE** đang active, nút **ENG** trỏ sang bản tiếng
-  Anh đã deploy tại `https://eng-angc-ed4c.vercel.app/` — nên thay bằng URL trang Google Sites bản
-  ENG thật nếu bạn có (hiện chưa xác minh được slug chính xác của trang ENG trên lydinc.net).
+- Thanh ngôn ngữ (`langbar`) đổi trạng thái: **VIE** đang active, nút **ENG** trỏ sang trang
+  Google Sites bản tiếng Anh thật:
+  `https://www.lydinc.net/services/asian-next-generation-citizen-angc-competition/module-ed4c`.
 - **Xoá `styles.css`**: file này không hề được `index.html` liên kết tới (`index.html` dùng
   `<style>` inline riêng) và có nội dung hoàn toàn khác — một bản CSS mẫu (`.nav`, `.hero-shell`…)
   không liên quan gì đến trang ED4C. Đây là code chết còn sót lại từ bản nháp trước, đã dọn bỏ.
