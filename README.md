@@ -121,7 +121,6 @@ hạn của khung preview nhỏ, không phản ánh kết quả thật. Cứ b�
 |---|---|
 | **Deploy Vercel** | Repo VIE chưa được import vào Vercel — cần làm theo hướng dẫn ở trên |
 | **URL trang ENG trên Google Sites** | Chưa xác minh được slug thật để gắn vào nút ENG trên langbar |
-| **Nhóm Zalo riêng** | Chưa có — đang dùng Zalo LYDINC chung |
 | **Chi phí** | Masterplan để trống cột này cho ED4C; trang đang dùng $18 theo bảng chi phí chung, **cần xác nhận** |
 | **Chi phí ED4C for Kids** | Chưa rõ có khác không |
 | `images/ed4c-logo.png` | chưa có logo |
